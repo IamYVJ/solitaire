@@ -1,6 +1,6 @@
-# Patience
+# Solitaire
 
-A quiet, typographic Klondike card game. Built with plain HTML, CSS and JavaScript. No build step, no dependencies.
+A quiet, typographic Klondike card game, also known as Patience. Built with plain HTML, CSS and JavaScript. No build step, no dependencies.
 
 All card faces, suit shapes and layout are original; no classic card art or third-party assets.
 
