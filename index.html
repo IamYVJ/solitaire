@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#F4F2ED" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Patience: a quiet, typographic Klondike card game. Plain HTML, CSS and JavaScript." />
+  <title>Patience</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('patience.theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="suit0" viewBox="0 0 24 24"><path d="M12 2C20 9 22 12 22 15a5 5 0 0 1-9 3c0 2 1 3 3 4H8c2-1 3-2 3-4a5 5 0 0 1-9-3c0-3 2-6 10-13z" fill="currentColor"/></symbol>
+    <symbol id="suit1" viewBox="0 0 24 24"><path d="M12 22C4 15 2 11 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3-2 7-10 14z" fill="currentColor"/></symbol>
+    <symbol id="suit2" viewBox="0 0 24 24"><path d="M12 1.5 21 12l-9 10.500L3 12z" fill="currentColor"/></symbol>
+    <symbol id="suit3" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="7" r="5"/><circle cx="6.500" cy="14.500" r="5"/><circle cx="17.500" cy="14.500" r="5"/><path d="M12 12c0 4-1 7-3 10h6c-2-3-3-6-3-10z"/></g></symbol>
+  </svg>
+
+  <div class="app">
+    <header class="top">
+      <h1 class="wordmark">Patience</h1>
+      <div class="hud" aria-label="Game status">
+        <div class="hud__item"><span class="hud__k">Moves</span><span class="hud__v" id="h-moves">0</span></div>
+        <div class="hud__item"><span class="hud__k">Time</span><span class="hud__v" id="h-time">0:00</span></div>
+        <div class="hud__item"><span class="hud__k">Score</span><span class="hud__v" id="h-score">0</span></div>
+      </div>
+      <nav class="tools" aria-label="Controls">
+        <button class="link" id="b-new" type="button">New</button>
+        <button class="link" id="b-restart" type="button">Restart</button>
+        <button class="link" id="b-undo" type="button">Undo</button>
+        <button class="link" id="b-hint" type="button">Hint</button>
+        <button class="link" id="b-finish" type="button" hidden>Finish</button>
+        <button class="link" id="b-draw" type="button">Draw 1</button>
+        <button class="link" id="b-theme" type="button">Theme</button>
+      </nav>
+    </header>
+
+    <main class="table" id="table" aria-label="Card table"></main>
+
+    <p class="hint">Drag or tap to move &middot; double-tap sends to foundation &middot; D draw &middot; U undo &middot; H hint &middot; N new</p>
+    <footer class="fine">
+      <p><span id="seed-line"></span> <button class="link" id="b-copy" type="button">Copy link</button></p>
+      <p id="stats-line"></p>
+      <p class="visitor-counter" hidden><span id="visitor-count" class="visitor-count">&mdash;</span> visitors</p>
+      <p><a href="https://github.com/IamYVJ/solitaire">Source</a></p>
+    </footer>
+  </div>
+
+  <div class="overlay" id="win" hidden role="dialog" aria-modal="true" aria-labelledby="win-t">
+    <div class="win">
+      <p class="label">Deal complete</p>
+      <h2 class="display" id="win-t">Patience, rewarded.</h2>
+      <dl class="win__stats" id="win-stats"></dl>
+      <div class="win__actions">
+        <button class="link" id="w-new" type="button">New deal</button>
+        <button class="link" id="w-replay" type="button">Replay seed</button>
+        <button class="link" id="w-close" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+  <div class="sr" id="live" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+  <script src="counter.js" defer></script>
+  <script data-goatcounter="https://yvj.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
